@@ -5,7 +5,8 @@
 
 1. Plain code finds the policy sections that match the question.
 2. If nothing matches well, the bot says it does not know. It never guesses.
-3. Without AI the answer is the exact policy text. With --ai a local model
+3. Without AI the answer is the exact policy text. Roman Urdu questions get the
+   Roman Urdu version of the policy, together with the English original. With --ai a local model
    rewrites it, and the code rejects any answer with a number that is not in the policy.
 """
 from __future__ import annotations
@@ -29,7 +30,7 @@ UNKNOWN = {
 }
 LANG_WORDS = {
     "ms": set("saya boleh berapa bila barang adakah tak tidak macam mana nak ada kah untuk ke dari dan yang ini itu lama hari saiz kalau bagaimana apa anda awak".split()),
-    "ur": set("mera meri mere mujhe kya hai hain kaise kitne kitna kab karna karni chahiye nahi ka ki ke ko se mein agar ho gaya gayi sakta sakti hoon aap par wapas paise hua hui toota nikla chota bara hota hoti wala wali koi".split()),
+    "ur": set("mera meri mere mujhe kya hai hain kaise kitne kitna kab karna karni chahiye nahi ka ki ke ko se mein agar ho gaya gayi sakta sakti hoon aap par wapas paise hua hui toota nikla chota bara hota hoti wala wali koi bhej cheez ghalat".split()),
 }
 STOP = set("a an the i you we my your is are do does did can could will would to of in on for and or if it this that me be have has how what when with at from please "
            "am was get any there order item items write one see help us send sent also"
@@ -41,6 +42,7 @@ class Section:
     title: str
     keywords: list[str]
     text: str
+    urdu: str = ""  # the same policy in Roman Urdu (fixed text from policies.md)
 
 
 def words(text: str) -> list[str]:
@@ -55,7 +57,8 @@ def load(path: Path = POLICY_FILE) -> list[Section]:
         if not line.startswith("keywords:"):
             raise ValueError(f"Section '{title}' needs a keywords line")
         keys = [k.strip().lower() for k in re.split(r"[,|]", line.removeprefix("keywords:")) if k.strip()]
-        sections.append(Section(title.strip(), keys, text.strip()))
+        text, _, urdu = text.partition("\nroman urdu:")
+        sections.append(Section(title.strip(), keys, text.strip(), urdu.strip()))
     return sections
 
 
@@ -109,6 +112,8 @@ def answer(question: str, sections: list[Section] | None = None, ai: bool = Fals
     used = [s for score, s in ranked[:2] if score >= MIN_SCORE and score >= SECOND_SHARE * top]
     exact = "\n\n".join(s.text for s in used)
     result = {"answer": exact, "sources": [s.title for s in used], "language": lang, "mode": "policy text", "score": top}
+    if lang == "ur" and not ai and all(s.urdu for s in used):
+        result.update(answer="\n\n".join(s.urdu for s in used), english=exact)
     if ai:
         try:
             text = ask_model(question, used, lang)
@@ -131,4 +136,6 @@ if __name__ == "__main__":
     a = p.parse_args()
     r = answer(a.question, ai=a.ai)
     print(r["answer"])
+    if "english" in r:
+        print(f"\nEnglish: {r['english']}")
     print(f"\nSource: {', '.join(r['sources']) or 'none'} | language: {r['language']} | mode: {r['mode']}" + (f" | {r['note']}" if "note" in r else ""))

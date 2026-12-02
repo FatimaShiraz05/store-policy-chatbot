@@ -8,6 +8,7 @@ before they were first run and the bot was not tuned on them, so "test" is the h
 """
 import csv
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -19,6 +20,11 @@ rows = list(csv.DictReader((HERE / "questions.csv").open(encoding="utf-8")))
 sections = bot.load()
 titles = {s.title for s in sections}
 assert all(r["expected"] in titles | {"none"} for r in rows), "unknown section name in questions.csv"
+
+# The Roman Urdu version must contain exactly the same numbers as the English policy
+for s in sections:
+    assert s.urdu and sorted(re.findall(r"\d+", s.urdu)) == sorted(re.findall(r"\d+", s.text)), f"numbers differ in: {s.title}"
+print(f"Roman Urdu versions: {len(sections)} of {len(sections)} have the same numbers as the English policy")
 
 for part in ("dev", "test"):
     sub = [r for r in rows if r["set"] == part]

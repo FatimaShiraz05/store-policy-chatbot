@@ -17,11 +17,12 @@ with st.sidebar:
     for s in sections:
         with st.expander(s.title):
             st.write(s.text)
+            st.caption(s.urdu)
 
 st.title("💬 Store Policy Chatbot")
 st.write("Answers customer questions **only from the shop's own policies** and shows the source. "
          "If the policies do not cover a question, it says so and gives the contact address.")
-st.caption("Ask in English, Malay or Roman Urdu. This online demo shows the exact policy text in English and runs without an AI model.")
+st.caption("Ask in English, Malay or Roman Urdu. Roman Urdu questions are answered in Roman Urdu and English, the others in English. This online demo runs without an AI model.")
 
 def ask(question: str) -> None:
     st.session_state.chat = st.session_state.chat[-18:] + [("user", question, None), ("assistant", None, bot.answer(question, sections))]
@@ -48,6 +49,8 @@ for role, text, result in st.session_state.chat:
             st.text(text)
         else:
             st.markdown(result["answer"])
+            if "english" in result:
+                st.markdown("**English:** " + result["english"])
             st.caption("📄 Source: " + ", ".join(result["sources"]) if result["sources"] else "No matching policy, so no answer was made up.")
 
 st.divider()

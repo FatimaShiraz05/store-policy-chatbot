@@ -16,7 +16,7 @@ Answers customer questions about delivery, returns and payment **only from the s
 
 1. Plain code compares the question with the keywords and text of each policy section.
 2. If no section matches well enough, the answer is "I could not find this in our policies".
-3. Otherwise the bot shows the policy text and the section name.
+3. Otherwise the bot shows the policy text and the section name. A Roman Urdu question gets the Roman Urdu version of the policy with the English original below it. These versions are fixed text in `policies.md`, so nothing is translated while the bot answers. They were drafted with AI help, and a shop should check them before use. `evaluate.py` checks that both versions contain the same numbers.
 
 ## Test results
 
@@ -57,7 +57,7 @@ python evaluate.py                                    # the test
 
 ## Limits
 
-- The answers are in English, the language of the policy file. For Malay answers, the shop adds its Malay policy text.
+- Malay questions are understood, but answered in English. Malay answers need a Malay version of each policy, added in the same way as the Roman Urdu one.
 - It knows policies only, not orders. "Where is my parcel?" gets the delivery times, not a tracking status.
 - It matches words, not meaning, so unusual wording can end in "I don't know".
 - The shop and its policies are fictional.
