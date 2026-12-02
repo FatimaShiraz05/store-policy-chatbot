@@ -1,0 +1,223 @@
+{
+ "model": "gemma3:1b",
+ "date": "2026-12-03",
+ "results": [
+  {
+   "question": "It has been a week and nothing has arrived yet",
+   "seconds": 4.3,
+   "answer": "We apologize for the delay. We are investigating the status of your order and will provide an update as soon as possible.",
+   "sources": [
+    "Delivery time"
+   ],
+   "language": "en",
+   "mode": "AI",
+   "score": 4.0
+  },
+  {
+   "question": "When should I expect my package in Johor?",
+   "seconds": 0.0,
+   "answer": "I could not find this in our policies. Please write to help@demo-rimba.example and our team will help you.",
+   "sources": [],
+   "language": "en",
+   "mode": "unknown",
+   "score": 0
+  },
+  {
+   "question": "Is shipping free if I spend RM 200?",
+   "seconds": 4.9,
+   "answer": "Delivery costs RM 8 in Peninsular Malaysia and RM 15 in Sabah, Sarawak and Labuan. Delivery is free for orders of RM 150 or more in Peninsular Malaysia.\n\nOrders are sent within 1 working day. Delivery takes 2 to 3 working days in Peninsular Malaysia and 5 to 7 working days in Sabah, Sarawak and Labuan.",
+   "sources": [
+    "Delivery cost",
+    "Delivery time"
+   ],
+   "language": "en",
+   "mode": "policy text",
+   "score": 2.22,
+   "note": "AI answer rejected (numbers not in the policy: 200)",
+   "rejected": "Shipping is free for orders of RM 200 in Peninsular Malaysia. Delivery takes 2 to 3 working days in Peninsular Malaysia and 5 to 7 working days in Sabah, Sarawak and Labuan."
+  },
+  {
+   "question": "I don't like the bag anymore. What can I do?",
+   "seconds": 3.2,
+   "answer": "You can return the bag within 14 days for a full refund, provided it’s unused and in its original packaging.",
+   "sources": [
+    "Returns"
+   ],
+   "language": "en",
+   "mode": "AI",
+   "score": 4.0
+  },
+  {
+   "question": "Can earrings be returned?",
+   "seconds": 2.5,
+   "answer": "Yes, you can return unused earrings in their original packaging within 14 days.",
+   "sources": [
+    "Returns"
+   ],
+   "language": "en",
+   "mode": "AI",
+   "score": 2.22
+  },
+  {
+   "question": "I sent the jacket back. Where is my refund?",
+   "seconds": 2.8,
+   "answer": "Your refund is expected within 7 working days. It will be returned to your original payment method.",
+   "sources": [
+    "Refunds"
+   ],
+   "language": "en",
+   "mode": "AI",
+   "score": 4.22
+  },
+  {
+   "question": "The zip on this bag is torn",
+   "seconds": 2.8,
+   "answer": "Please send us a photo of the torn zip and parcel. We will replace the bag or issue a refund.",
+   "sources": [
+    "Wrong or damaged items"
+   ],
+   "language": "en",
+   "mode": "AI",
+   "score": 2.0
+  },
+  {
+   "question": "I got somebody else's parcel",
+   "seconds": 0.0,
+   "answer": "I could not find this in our policies. Please write to help@demo-rimba.example and our team will help you.",
+   "sources": [],
+   "language": "en",
+   "mode": "unknown",
+   "score": 1.32
+  },
+  {
+   "question": "These trousers are too tight",
+   "seconds": 3.9,
+   "answer": "Please bring the trousers back for a refund or exchange. We offer a free exchange in Peninsular Malaysia if the new size is available.",
+   "sources": [
+    "Size exchange"
+   ],
+   "language": "en",
+   "mode": "AI",
+   "score": 4.0
+  },
+  {
+   "question": "Is GrabPay possible?",
+   "seconds": 0.0,
+   "answer": "I could not find this in our policies. Please write to help@demo-rimba.example and our team will help you.",
+   "sources": [],
+   "language": "en",
+   "mode": "unknown",
+   "score": 1.32
+  },
+  {
+   "question": "Can I use my Mastercard?",
+   "seconds": 2.1,
+   "answer": "Yes, you can use your Mastercard with us.",
+   "sources": [
+    "Payment methods"
+   ],
+   "language": "en",
+   "mode": "AI",
+   "score": 3.32
+  },
+  {
+   "question": "I ordered the same thing twice by accident",
+   "seconds": 0.0,
+   "answer": "I could not find this in our policies. Please write to help@demo-rimba.example and our team will help you.",
+   "sources": [],
+   "language": "en",
+   "mode": "unknown",
+   "score": 1.32
+  },
+  {
+   "question": "What is your phone number?",
+   "seconds": 2.0,
+   "answer": "We do not provide phone numbers in our responses.",
+   "sources": [
+    "Opening hours and contact"
+   ],
+   "language": "en",
+   "mode": "AI",
+   "score": 2.0
+  },
+  {
+   "question": "Pesanan saya belum sampai lagi",
+   "seconds": 3.0,
+   "answer": "I’m sorry, your order is currently being processed. Please allow 1 to 3 working days for delivery.",
+   "sources": [
+    "Delivery time"
+   ],
+   "language": "en",
+   "mode": "AI",
+   "score": 4.0
+  },
+  {
+   "question": "Bila saya akan dapat duit balik?",
+   "seconds": 3.6,
+   "answer": "Anda boleh balik wang dalam masa 7 hari selepas kami menerima item yang dikembalikan.  Dana balik tidak akan diampati kecuali item itu salah atau rosak.",
+   "sources": [
+    "Refunds"
+   ],
+   "language": "ms",
+   "mode": "AI",
+   "score": 4.0
+  },
+  {
+   "question": "Boleh guna kad kredit?",
+   "seconds": 3.3,
+   "answer": "Anda boleh membayar dengan FPX online banking, Visa, Mastercard atau Touch 'n Go eWallet. Kami tidak menawarkan bayaran cash on delivery atau installment.",
+   "sources": [
+    "Payment methods"
+   ],
+   "language": "ms",
+   "mode": "AI",
+   "score": 2.0
+  },
+  {
+   "question": "Pinggan yang saya terima sudah pecah",
+   "seconds": 2.9,
+   "answer": "Mohon berikan foto pecah item tersebut, dan kami akan segera menggantinya atau memberikan pengembalian dana.",
+   "sources": [
+    "Wrong or damaged items"
+   ],
+   "language": "ms",
+   "mode": "AI",
+   "score": 2.0
+  },
+  {
+   "question": "Mera parcel abhi tak nahi aaya",
+   "seconds": 5.5,
+   "answer": "Orders are sent within 1 working day. Delivery takes 2 to 3 working days in Peninsular Malaysia and 5 to 7 working days in Sabah, Sarawak and Labuan.",
+   "sources": [
+    "Delivery time"
+   ],
+   "language": "ur",
+   "mode": "policy text",
+   "score": 4.0,
+   "note": "AI answer rejected (numbers not in the policy: ১, ২, ৩, ৫, ৭)",
+   "rejected": "خوشب닝! আপনার অর্ডারটি আমাদের কাছে পৌঁছেছে কিনা জানতে পেরেছি। ডেলিভারি সাধারণত ১ দিনের মধ্যে পাঠানো হয়, তবে পেনিনসুলা মালয়েশিয়াতে ২-৩ দিন এবং সা바হ, সারভাক ও লাবনাতে ৫-৭ দিন লাগতে পারে।"
+  },
+  {
+   "question": "Mujhe apna order cancel karna hai",
+   "seconds": 3.6,
+   "answer": "آپ کا آپریٹڈ اوर्डर کینکس کرنے کے لیے آپ کو ہم سے رابطہ کرنا چاہیے۔ براہ کرم، واپسی کی پالیسی استعمال کریں۔",
+   "sources": [
+    "Cancel an order"
+   ],
+   "language": "ur",
+   "mode": "AI",
+   "score": 9.32
+  },
+  {
+   "question": "Aap ne ghalat cheez bhej di",
+   "seconds": 3.5,
+   "answer": "We will replace the item or issue a refund as per our policy. Please send us a photo of the item and parcel.",
+   "sources": [
+    "Wrong or damaged items"
+   ],
+   "language": "en",
+   "mode": "AI",
+   "score": 2.0
+  }
+ ]
+}
